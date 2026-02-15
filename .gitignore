@@ -51,3 +51,7 @@ benchmarks/results
 .idea
 .vscode
 *.lock
+
+# Generated Cython files - should not be committed
+*.c
+*.cpp
