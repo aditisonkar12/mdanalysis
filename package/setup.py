@@ -83,7 +83,14 @@ try:
             )
         )
         cython_found = False
-    cython_linetrace = bool(os.environ.get("CYTHON_TRACE_NOGIL", False))
+    # Disable line tracing for Cython >= 3.1.0 due to incompatibility with coverage
+    # See https://github.com/MDAnalysis/mdanalysis/issues/5057
+    # and https://github.com/cython/cython/issues/6658
+    cython_version = Version(Cython.__version__)
+    cython_linetrace = (
+        bool(os.environ.get("CYTHON_TRACE_NOGIL", False))
+        and cython_version < Version("3.1.0")
+    )
 except ImportError:
     cython_found = False
     if not is_release:
